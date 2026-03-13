@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caça ao tesouro</title>
+    <link rel="shortcut icon" href="https://i.postimg.cc/VNNXVXHy/bau-tesouro.png" type="image/png">
+</head>
+<body>
+    <h1>desafio do caçador de tesouros</h1>
+    <p>escolha um número de 1 a 5: </p>
+    <input type="number" id="escolha" min="1" max="5">
+    <button onclick="procurarTesouro()">procurar tesouro</button>
+    <p id="resultado"></p>
+    <script>
+       let tentativa=3;
+       let numeroCorreto= Math.floor(Math.random()*5)+1;
+       function procurarTesouro(){
+        let escolhaJogador=parseInt(document.getElementById("escolha").value);
+        if(tentativa>0){
+            if(escolhaJogador===numeroCorreto){
+                document.getElementById("resultado").innerText="Parabéns! Você encontrou o tesouro";
+                tentativa=0;
+            }
+            else if(tentativa>1){
+                tentativa--;
+                document.getElementById("resultado").innerText="você encontrou uma armadilha! restam "+tentativa+" tentativas";
+            }
+            else{
+                document.getElementById("resultado").innerText="Game over! Você encontrou o monstro e acabaram suas tentativas.";
+                (tentativa=0);
+
+            }
+        }
+        else{
+            document.getElementById("resultado").innerText="Suas tentativas acabaram"
+        }
+       }
+    </script>
+</body>
+</html>
